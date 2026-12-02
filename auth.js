@@ -165,6 +165,7 @@
   }
 
   function save(value) {
+    if (!value) window.radarTrialView?.(null, false);
     session = value;
     if (value) {
       localStorage.setItem(store, JSON.stringify(value));
@@ -254,8 +255,10 @@
     });
     const data = await response.json().catch(() => ({}));
 
-    const freeSearch = response.status === 403 && data.freeSearch === true && !selected;
-    if ((!response.ok || !data.allowed) && !freeSearch) {
+    const trialAccess = response.status === 403 && !data.blocked && !selected;
+    const freeSearch = trialAccess && data.freeSearch === true;
+    const freeSearchUsed = trialAccess && data.freeSearchUsed === true;
+    if ((!response.ok || !data.allowed) && !freeSearch && !freeSearchUsed) {
       if (response.status === 401) save(null);
       showLogin(data.error || 'Acesso não autorizado.');
       if (response.status === 403) {
@@ -275,10 +278,13 @@
     $('sales-page').hidden = true;
     $('auth-panel').hidden = true;
     $('radar-app').hidden = false;
-    $('trial-plans').hidden = !freeSearch;
+    window.radarTrialView?.(trialAccess ? data.trialAccount : null, freeSearchUsed);
+    $('trial-plans').hidden = !(freeSearch || freeSearchUsed);
     $('open-admin').hidden = data.role !== 'SUPER_ADMIN';
     $('account-info').textContent = freeSearch
       ? 'Uma pesquisa gratuita disponível'
+      : freeSearchUsed
+      ? 'Pesquisa gratuita utilizada'
       : data.role === 'SUPER_ADMIN'
       ? 'Administradora · acesso gratuito'
       : data.role === 'proprietaria'

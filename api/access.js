@@ -19,12 +19,16 @@ module.exports = async (req,res) => {
   }
   if (hotmart.enabled() && result.status === 403) {
     try {
+      const trialAccount = result.verified && !result.blocked && trial.enabled() ? result.id : null;
+      const freeSearchUsed = Boolean(trialAccount && await trial.used(trialAccount));
       return res.status(403).json({
         allowed: false,
         error: result.error,
         blocked: Boolean(result.blocked),
         supportMessage: await adminData.supportMessage(),
-        freeSearch: result.verified && trial.enabled() && !(await trial.used(result.id))
+        freeSearch: Boolean(trialAccount && !freeSearchUsed),
+        freeSearchUsed,
+        trialAccount
       });
     } catch {
       return res.status(503).json({allowed:false,error:'Não foi possível consultar o acesso.'});
