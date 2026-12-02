@@ -1,0 +1,27 @@
+{
+  "name": "radar-licitacoes-hotmart",
+  "main": "cloudflare/worker.mjs",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "keep_vars": true,
+  "preview_urls": false,
+  "build": {
+    "command": "node cloudflare/build.mjs"
+  },
+  "assets": {
+    "directory": "./cloudflare/assets",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "vars": {
+    "SUPABASE_URL": "https://nozpxaunmzcxuitadwpq.supabase.co",
+    "RADAR_CHECKOUT_PROVIDER": "hotmart",
+    "RADAR_EMAIL_OTP": "true",
+    "RADAR_FREE_SEARCH": "true"
+  }
+}

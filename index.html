@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de Licitações · Tríade</title>
+<meta name="description" content="Pesquisa de contratações abertas no PNCP e relatórios por licitação.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314b8a6'/%3E%3Ctext x='9' y='24' font-size='23' font-family='Arial' fill='%230b1220'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css"><script src="auth.js" defer></script><script src="app.js" defer></script><script src="admin.js" defer></script>
+</head>
+<body>
+<section id="sales-page" aria-labelledby="sales-title">
+ <header>
+  <div class="brand"><img class="brand-logo" src="logo-triade.png" alt="Tríade Consultoria"><div><strong>TRÍADE</strong><small>Radar de Licitações</small></div></div>
+  <button type="button" class="secondary" id="sales-login">Entrar</button>
+  <button type="button" class="secondary" id="sales-signup">Criar conta</button>
+ </header>
+ <main class="sales-content">
+  <div class="sales-intro">
+   <h1 id="sales-title">Encontre licitações para o que sua empresa vende</h1>
+   <p>O <strong>Radar de Licitações Tríade</strong> facilita a busca por compras públicas abertas no PNCP. Pesquise pelo produto ou serviço que você oferece, filtre por região, modalidade ou prazo. Baixe os resultados em PDF ou CSV para analisar as oportunidades com calma.</p>
+   <p><strong>Economize tempo na busca para focar nas suas propostas.</strong></p>
+   <a href="#planos">Conheça os planos</a>
+   <button type="button" class="secondary" id="sales-trial" hidden>Experimentar grátis</button>
+  </div>
+  <section id="planos" aria-labelledby="plans-title">
+   <h2 id="plans-title">Planos do Radar</h2>
+   <p id="sales-payment-note">Todos os planos incluem acesso ao Radar com cobrança recorrente pelo Mercado Pago.</p>
+   <div class="sales-plans">
+    <article class="panel">
+     <h3>Mensal</h3><p class="sales-price"><strong>R$ 29,90</strong> / mês</p>
+     <p>R$ 29,90 cobrados a cada mês</p>
+     <button type="button" data-plan="mensal">Assinar mensal</button>
+    </article>
+    <article class="panel">
+     <h3>Trimestral</h3><p class="sales-price"><strong>R$ 27,90</strong> / mês</p>
+     <p>R$ 83,70 cobrados a cada 3 meses</p>
+     <button type="button" data-plan="trimestral">Assinar trimestral</button>
+    </article>
+    <article class="panel">
+     <h3>Anual</h3><p class="sales-price"><strong>R$ 25,90</strong> / mês</p>
+     <p>R$ 310,80 cobrados a cada ano</p>
+     <button type="button" data-plan="anual">Assinar anual</button>
+    </article>
+   </div>
+  </section>
+ </main>
+</section>
+<section id="auth-panel" class="auth-page" hidden aria-labelledby="auth-title">
+ <div class="auth-box"><img src="logo-triade.png" alt="Tríade Consultoria" class="auth-logo"><h1 id="auth-title">Acesso ao Radar de Licitações</h1>
+ <p id="auth-plan">Entre ou crie sua conta para acessar o Radar.</p>
+ <form id="auth-form"><label for="auth-email">E-mail</label><input type="email" id="auth-email" autocomplete="username" required><label for="auth-password" id="auth-password-label">Senha</label><input type="password" id="auth-password" autocomplete="current-password" minlength="6" required><label for="auth-code" id="auth-code-label" hidden>Código de 6 dígitos</label><input id="auth-code" autocomplete="one-time-code" inputmode="numeric" maxlength="6" hidden><button type="submit" id="auth-submit">Entrar</button></form>
+ <button type="button" id="auth-change-email" class="secondary auth-option" hidden>Usar outro e-mail</button>
+ <button type="button" id="auth-signup" class="secondary auth-option">Criar conta</button>
+ <button type="button" id="auth-existing" class="secondary auth-option" hidden>Já tenho conta</button>
+ <button type="button" id="auth-reset" class="secondary auth-option">Esqueci a senha</button>
+<p id="auth-message" role="status" aria-live="polite"></p>
+
+<button type="button" id="check-payment" class="secondary auth-option" hidden>Verificar acesso</button>
+<button type="button" id="retry-checkout" class="secondary auth-option" hidden>Continuar para o pagamento</button>
+<button type="button" id="switch-account" class="secondary auth-option" hidden>Trocar de conta</button>
+<button type="button" id="back-to-plans" class="secondary auth-option">Voltar aos planos</button>
+</div>
+</section>
+<div id="radar-app" hidden>
+<header><div class="brand"><img class="brand-logo" src="logo-triade.png" alt="Logo da Tríade Consultoria"><div><strong>TRÍADE</strong><small>Radar de licitações</small></div></div><div class="header-controls"><span id="account-info"></span><button type="button" id="open-admin" class="secondary" hidden>Painel administrativo</button><button type="button" id="trial-plans" class="secondary" hidden>Ver planos</button><button id="logout" class="secondary" type="button">Sair</button><button id="theme" class="secondary" aria-label="Alternar tema">Tema claro</button></div></header>
+<main>
+<div class="title"><h1>Pesquisar oportunidades</h1><span class="source">Dados públicos do PNCP</span></div>
+<section class="stats" aria-label="Resumo da pesquisa"><div><span>LICITAÇÕES ENCONTRADAS</span><strong id="count">0</strong></div><div><span>COMPRAS CONSULTADAS</span><strong id="analysed">0</strong></div><div><span>VALOR ESTIMADO</span><strong id="amount">—</strong></div><div><span>ÓRGÃOS DISTINTOS</span><strong id="orgs">0</strong></div></section>
+<form id="search" class="panel">
+<label for="terms">O que você quer encontrar?</label><input id="terms" placeholder="Ex.: limpeza, detergente, papelaria" maxlength="300">
+<div class="row"><div><label for="excluded">Excluir palavras (opcional)</label><input id="excluded" placeholder="Ex.: hospitalar, obras" maxlength="300"></div><div><label for="city">Município (opcional)</label><input id="city" list="cities" placeholder="Todos os municípios" maxlength="100"><datalist id="cities"></datalist></div></div>
+<div class="row filters"><div><label for="uf">Estado</label><select id="uf"><option value="">Todos os estados</option></select></div><div><label for="modality">Modalidade</label><select id="modality"><option value="">Todas</option><option value="6">Pregão eletrônico</option><option value="8">Dispensa</option><option value="4">Concorrência eletrônica</option><option value="7">Pregão presencial</option><option value="5">Concorrência presencial</option><option value="9">Inexigibilidade</option><option value="12">Credenciamento</option><option value="1">Leilão eletrônico</option><option value="2">Diálogo competitivo</option><option value="3">Concurso</option><option value="10">Manifestação de interesse</option><option value="11">Pré-qualificação</option><option value="13">Leilão presencial</option></select></div><div><label for="until">Data de encerramento das propostas</label><input type="date" id="until" required></div></div>
+<div class="row"><div><label for="platform">Plataforma de disputa</label><select id="platform"><option value="">Todas as plataformas</option><option>Compras.gov.br</option><option>Portal de Compras Públicas</option><option>BLL Compras</option><option>BNC</option><option>Licitanet</option><option>BBMNET</option><option>Licitações-e</option><option>Licitar Digital</option><option>Compras BR</option><option>Não identificada</option></select></div><div><label for="nature">Tipo de item</label><select id="nature"><option value="">Material e serviço (ambos)</option><option value="M">Somente material</option><option value="S">Somente serviço</option></select></div></div>
+<div class="checks"><label><input type="checkbox" id="scan" checked>Pesquisar também nas descrições dos itens (mais demorado)</label><label><input type="checkbox" id="hide" checked> Ocultar contratações e itens cancelados, anulados ou revogados</label></div>
+<p class="hint">Palavras separadas por vírgula: encontra qualquer uma delas. A pesquisa por itens vem ativada. A busca consulta contratações com recebimento de propostas aberto ou futuro. Todas as páginas são consultadas automaticamente, em lotes de até 50 contratações. O filtro de material ou serviço exige correspondência na descrição do próprio item e pode demorar mais. O filtro de plataforma retorna somente plataformas identificadas com segurança; as demais ficam como Não identificada. Mantenha esta aba aberta.</p>
+<div class="actions"><button type="submit" id="submit">Buscar no PNCP</button><button type="button" id="stop" class="secondary" hidden>Interromper</button></div>
+</form>
+<progress id="progress" value="0" max="1" hidden aria-label="Progresso das páginas consultadas"></progress>
+<div id="status" role="status" aria-live="polite" class="status">Escolha os filtros e inicie a pesquisa.</div>
+<div class="toolbar"><h2>Resultados por licitação</h2><div><select id="sort" aria-label="Ordenar resultados"><option value="date">Encerramento mais próximo</option><option value="value">Maior valor</option><option value="org">Órgão</option></select><button id="csv" class="secondary" disabled>Planilha CSV</button><button id="pdf" disabled>Gerar PDF</button></div></div>
+<p class="hint">O valor é o total estimado das contratações encontradas, incluindo itens fora da sua pesquisa. Confira a data da sessão no edital.</p>
+<section id="results" aria-label="Licitações encontradas"><div class="empty">As oportunidades aparecerão aqui.</div></section>
+<button id="more" class="secondary more" hidden>Continuar pesquisa</button>
+<footer>Radar de Licitações — Tríade Consultoria · @triade.licitacoes<br>Confira edital, anexos, datas e exigências no portal oficial antes de participar.</footer>
+</main>
+<dialog id="details"><div class="dialog-head"><h2>Itens da contratação</h2><button id="close" class="secondary">Fechar</button></div><div id="item-list"></div></dialog>
+</div>
+<section id="admin-panel" hidden aria-labelledby="admin-title">
+ <main>
+  <div class="title"><h1 id="admin-title">Painel administrativo</h1><button id="close-admin" class="secondary" type="button">Voltar à pesquisa</button></div>
+  <p>Acesso integral e permanente · R$ 0,00</p>
+  <form id="admin-search" class="panel"><label for="admin-email">Buscar por e-mail</label><input id="admin-email" type="email" maxlength="254"><button type="submit">Consultar</button></form>
+  <p id="admin-message" role="status" aria-live="polite"></p>
+  <section class="panel"><h2>Usuários</h2><ul id="admin-users"></ul></section>
+  <section class="panel"><h2>Assinaturas e pagamentos Hotmart</h2><ul id="admin-events"></ul></section>
+  <form id="admin-settings" class="panel"><label for="admin-support">Mensagem de suporte para usuários sem acesso</label><textarea id="admin-support" maxlength="500" rows="3"></textarea><button type="submit">Salvar mensagem</button></form>
+  <section class="panel"><h2>Auditoria</h2><ul id="admin-audit"></ul></section>
+ </main>
+</section>
+</body></html>
